@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex items-center justify-between mb-3">
+  <h2 class="text-lg font-semibold">Заказы</h2>
+  <a href="/orders/new" class="bg-blue-600 text-white px-3 py-2 rounded">+ Новый</a>
+</div>
+{% for o in orders %}
+  <a href="/orders/{{ o.id }}" class="block bg-white p-3 rounded shadow mb-2">
+    <div class="font-medium">{{ o.number }}</div>
+    <div class="text-sm text-gray-600">{{ o.customer or '' }}</div>
+  </a>
+{% else %}
+  <div class="text-gray-600">Список пуст</div>
+{% endfor %}
+{% endblock %}

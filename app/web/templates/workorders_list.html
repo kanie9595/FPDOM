@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-lg font-semibold mb-3">Задания</h2>
+{% for w in wos %}
+  <a href="/workorders/{{ w.id }}" class="block bg-white p-3 rounded shadow mb-2">
+    <div class="flex justify-between">
+      <div class="font-medium">{{ w.number }}</div>
+      <div class="text-sm text-gray-600">{{ w.status }}</div>
+    </div>
+    <div class="text-sm text-gray-600">План: {{ w.qty_planned }} / Факт: {{ w.qty_completed }}</div>
+  </a>
+{% else %}
+  <div class="text-gray-600">Нет заданий</div>
+{% endfor %}
+{% endblock %}

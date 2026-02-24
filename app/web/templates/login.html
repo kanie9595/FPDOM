@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-md mx-auto mt-12">
+  <div class="bg-white p-6 rounded shadow">
+    <h1 class="text-xl mb-4">Вход</h1>
+    {% if error %}<div class="text-red-600">{{ error }}</div>{% endif %}
+    <form method="post" action="/login" class="space-y-4">
+      <div>
+        <label class="block text-sm">Логин</label>
+        <input name="username" required class="w-full border p-2 rounded" />
+      </div>
+      <div>
+        <label class="block text-sm">Пароль</label>
+        <input type="password" name="password" required class="w-full border p-2 rounded" />
+      </div>
+      <button class="w-full bg-blue-600 text-white p-3 rounded">Войти</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

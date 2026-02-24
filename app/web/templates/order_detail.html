@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="bg-white p-3 rounded shadow">
+  <div class="flex justify-between items-center">
+    <div>
+      <div class="font-semibold text-lg">Заказ {{ order.number }}</div>
+      <div class="text-sm text-gray-600">{{ order.customer }}</div>
+    </div>
+    <div>
+      <form method="post" action="/orders/{{ order.id }}/release">
+        <button class="bg-green-600 text-white px-3 py-2 rounded">Запустить в производство</button>
+      </form>
+    </div>
+  </div>
+  <div class="mt-3">
+    <h4 class="font-medium">Строки</h4>
+    {% for l in order.lines %}
+      <div class="p-2 border rounded mt-2">
+        {{ l.product.name if l.product else '' }} — {{ l.qty }}
+      </div>
+    {% else %}
+      <div class="text-gray-600">Нет строк</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

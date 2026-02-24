@@ -1,0 +1,6 @@
+/* Minimal styles to ensure touch targets */
+input, button, a { min-height: 44px; }
+body { -webkit-tap-highlight-color: rgba(0,0,0,0); }
+
+/* Prevent horizontal scroll */
+html,body{overflow-x:hidden}

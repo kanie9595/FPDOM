@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-lg font-semibold mb-3">Главная</h2>
+<div class="grid grid-cols-2 gap-3">
+  <a href="/orders" class="bg-white p-4 rounded shadow text-center">Заказы</a>
+  <a href="/workorders" class="bg-white p-4 rounded shadow text-center">Задания</a>
+  <a href="/reports" class="bg-white p-4 rounded shadow text-center">Отчёты</a>
+</div>
+<h3 class="mt-4 mb-2">В работе сейчас</h3>
+{% if wips %}
+  <div class="space-y-2">
+  {% for w in wips %}
+    <div class="bg-white p-3 rounded shadow">
+      <div class="font-medium">{{ w.number }}</div>
+      <div class="text-sm text-gray-600">План: {{ w.qty_planned }} / Факт: {{ w.qty_completed }}</div>
+    </div>
+  {% endfor %}
+  </div>
+{% else %}
+  <div class="text-gray-600">Нет активных заданий</div>
+{% endif %}
+{% endblock %}

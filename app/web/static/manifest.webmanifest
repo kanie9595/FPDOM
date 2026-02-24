@@ -1,0 +1,7 @@
+{
+  "name": "MES Mobile",
+  "short_name": "MES",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#ffffff"
+}
